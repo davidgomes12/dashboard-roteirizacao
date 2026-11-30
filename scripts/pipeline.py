@@ -107,6 +107,25 @@ SCHEMA_NF     = {"UF", "TRANSPORTADORA", "DATA  SAÍDA", "COD. CLIENTE", "NFF",
 SCHEMA_OCORR  = {"UF", "MOTIVO OCORRÊNCIA", "DOCUMENTO", "DATA INCLUSÃO",
                  "COD. CLIENTE", "DESC JUST OC", "EMPRESA", "TRANSP"}
 
+def _aba_com_colunas(path, esperadas):
+    """Primeira aba cujo cabeçalho (linha 1) tem todas as colunas esperadas.
+
+    Protege contra abas extras salvas antes da base (ex.: tabela dinâmica
+    na primeira posição). Lê só a 1ª linha de cada aba, então é rápido.
+    Sem nenhuma aba compatível, devolve a primeira (o schema acusa o erro).
+    """
+    import openpyxl
+    wb = openpyxl.load_workbook(path, read_only=True)
+    try:
+        for ws in wb.worksheets:
+            cab = next(ws.iter_rows(max_row=1, values_only=True), ())
+            if set(esperadas) <= {str(c).strip() for c in cab if c is not None}:
+                return ws.title
+        return wb.sheetnames[0]
+    finally:
+        wb.close()
+
+
 def _validar_schema(df, esperadas, nome):
     faltando = esperadas - set(df.columns)
     if faltando:
@@ -367,7 +386,9 @@ def _ocorrencias_por_empresa(df_ocorr, transp_lookup, transp_nota, empresa, labe
 
 def load_ocorrencias(nf_raw, nf_filtrado):
     print("[3/5] Carregando Ocorrências...")
-    df = _read_excel_cached(OCORRENCIAS_PATH)
+    aba = _aba_com_colunas(OCORRENCIAS_PATH, SCHEMA_OCORR)
+    print(f"   -> aba: {aba}")
+    df = _read_excel_cached(OCORRENCIAS_PATH, sheet_name=aba)
     _validar_schema(df, SCHEMA_OCORR, "OCORRENCIAS")
     df["EMPRESA"] = df["EMPRESA"].astype(str).str.strip().str.zfill(2)
     transp_lookup = _lookup_transportadoras(nf_raw)

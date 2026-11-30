@@ -787,10 +787,6 @@ body {
 
 /* Roteiro — linha de gráfico + tabela */
 #slide-roteiro .kpi-grid { flex: 0 0 auto; }
-#slide-frescal .kpi-grid {
-    grid-template-columns: repeat(5, 1fr);
-    flex: 0 0 auto;
-}
 .cm-charts-row {
     flex: 1; display: flex; gap: 1.3rem;
     margin-top: 1.2rem; min-height: 0;
@@ -824,11 +820,6 @@ body {
 /* Roteiro com a evolução acumulada: permite rolar e fixa a altura das
    linhas de gráfico (mesmo padrão do slide de reentregas). */
 #slide-roteiro, #slide-vespertina { overflow-y: auto; }
-/* Frescal tem só 3 linhas de veículo: sem altura fixa, a linha de gráficos
-   esticava até o rodapé e o painel da tabela ficava com um vazio enorme.
-   Agora o gráfico tem altura própria e a tabela termina onde o conteúdo acaba. */
-#slide-frescal .cm-charts-row { flex: none; align-items: flex-start; }
-#slide-frescal .cm-charts-row > .cm-chart-card:first-child { height: clamp(340px, 46vh, 520px); }
 #slide-roteiro .cm-charts-row, #slide-vespertina .cm-charts-row { flex: none; height: 300px; }
 .cm-sem-title {
     display: flex; align-items: center; gap: 14px;
@@ -906,6 +897,95 @@ body {
     display: block; height: 4px; border-radius: 2px;
     background: var(--primary); opacity: 0.55; min-width: 2px;
 }
+
+/* ============================================================
+   DROP BRASIL — mapa por estado + oportunidades de carga dedicada.
+   Dados congelados (ago–out/2026 × mai–jul): o seletor de mês não altera.
+   ============================================================ */
+#slide-drop { overflow-y: auto; }
+/* Selo fixo do período: não usa .indicators-month, que o seletor de mês da capa reescreve */
+.drop-periodo {
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 700;
+    color: var(--wine); padding: 9px 20px; border: 1px solid rgba(14,27,107,0.30); border-radius: 2px;
+}
+#slide-drop .kpi-grid { grid-template-columns: repeat(4, 1fr); flex: 0 0 auto; }
+#slide-drop .kpi-sub strong { color: var(--ink-deep); }
+.drop-main { flex: none; height: clamp(500px, 66vh, 780px); }
+.drop-main .drop-map-card { flex: 0.9; position: relative; }
+.drop-main .drop-ded-card { flex: 1.6; min-width: 0; }
+.drop-map-wrap { flex: 1; position: relative; min-height: 0; }
+#dropMapa { width: 100%; height: 100%; display: block; }
+.drop-uf { stroke: #FBFAF6; stroke-width: 0.8; cursor: pointer; transition: opacity .25s ease; }
+.drop-uf:hover { stroke: #141833; stroke-width: 1.4; }
+.drop-uf.ded { stroke: #0E1B6B; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.drop-uf.sel { stroke: #141833; stroke-width: 2.6; stroke-dasharray: none; }
+#dropMapa.has-sel .drop-uf:not(.sel) { opacity: 0.45; }
+.drop-uf-lb { font-size: 10px; font-weight: 800; fill: #141833; pointer-events: none; letter-spacing: 0.5px; }
+.drop-tip {
+    position: absolute; pointer-events: none; display: none; z-index: 5;
+    background: #ffffff; border: 1px solid rgba(14,27,107,0.22); border-radius: 6px;
+    box-shadow: 0 8px 22px rgba(14,27,107,0.16);
+    padding: 8px 11px; font-size: 0.72rem; line-height: 1.55; color: #141833; min-width: 170px;
+}
+.drop-tip b { font-weight: 800; }
+.drop-legend {
+    display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center;
+    font-size: 0.6rem; font-weight: 600; color: rgba(0,0,0,0.55); flex-shrink: 0; margin-top: 0.5rem;
+}
+.drop-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -2px; margin-right: 4px; }
+.drop-legend .tracejado { background: transparent; border: 1.5px dashed #0E1B6B; }
+.drop-map-erro {
+    position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+    text-align: center; font-size: 0.75rem; font-weight: 600; color: rgba(0,0,0,0.5); padding: 2rem;
+}
+.drop-filtro {
+    margin-left: auto; display: flex; align-items: center; gap: 8px;
+    letter-spacing: 1px; text-transform: none; font-weight: 700; color: var(--primary-dark);
+}
+.drop-limpar {
+    font: inherit; font-size: 0.58rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 700;
+    color: var(--wine); background: transparent; border: 1px solid rgba(14,27,107,0.3);
+    border-radius: 2px; padding: 3px 9px; cursor: pointer;
+}
+.drop-regra { font-size: 0.6rem; font-weight: 600; color: rgba(0,0,0,0.45); margin: -0.3rem 0 0.6rem; flex-shrink: 0; }
+#dropTabelaDed td.cli { font-weight: 700; }
+#dropTabelaDed th { letter-spacing: 1.2px; }
+#dropTabelaDed td, #dropTabelaDed th { padding: 7px 7px; }
+#dropTabelaDed td.num, #dropTabelaDed td.cli { white-space: nowrap; }
+#dropTabelaDed tr.total td { font-weight: 800; border-top: 1.5px solid rgba(14,27,107,0.3); }
+.drop-detail { flex: none; align-items: flex-start; margin-bottom: 4rem; }
+.drop-detail .cm-chart-card { flex: 1; }
+.drop-detail .cm-chart-card.drop-uf-card { flex: 1.5; }
+.drop-detail .cm-table td { padding: 6px 10px; }
+.drop-sub-tit { font-size: 0.58rem; letter-spacing: 2.5px; text-transform: uppercase; font-weight: 700; color: rgba(0,0,0,0.45); margin: 1.2rem 0 0.4rem; }
+.drop-sub-tit:first-of-type { margin-top: 0; }
+.drop-var { display: inline-flex; align-items: center; gap: 6px; justify-content: flex-end; min-width: 120px; }
+.drop-var .barra { display: inline-block; height: 6px; border-radius: 3px; }
+.drop-var.pos { color: #15803d; } .drop-var.pos .barra { background: #17804F; }
+.drop-var.neg { color: #A80F22; } .drop-var.neg .barra { background: #D0142C; }
+.drop-ano-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; margin-top: 1.2rem; flex: none; }
+.drop-ano-grid .cm-chart-card { height: 230px; }
+.drop-ano-res { margin-left: auto; letter-spacing: 0.5px; text-transform: none; font-weight: 700; color: rgba(0,0,0,0.5); }
+.drop-ano-res strong { color: var(--ink-deep); }
+.drop-comp { flex: none; margin-top: 1.3rem; }
+.drop-comp .cm-table td { padding: 10px 12px; font-size: 0.78rem; }
+.drop-comp .cm-table td.ind { font-weight: 700; color: rgba(0,0,0,0.6); }
+.drop-comp .cm-table td.val { font-weight: 800; color: #141833; }
+.drop-comp .cm-table td.val small { font-weight: 600; color: rgba(0,0,0,0.45); font-size: 0.68rem; margin-left: 6px; }
+.drop-comp .pos { color: #15803d; } .drop-comp .neg { color: #A80F22; }
+.drop-comp-nota { font-size: 0.6rem; font-weight: 600; color: rgba(0,0,0,0.45); margin-top: 0.7rem; }
+.drop-sp-resumo { flex: none; margin-top: 1.2rem; }
+.drop-sp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; margin: 1.3rem 0 4rem; flex: none; align-items: start; }
+.drop-sp-resumo .cm-table td { padding: 6px 10px; }
+/* Três tabelas lado a lado: compactas para caber KG/ENTR. sem cortar */
+.drop-sp-grid .cm-chart-card { min-width: 0; padding: 1.1rem 1rem; }
+.drop-sp-grid .cm-table { font-size: 0.66rem; }
+.drop-sp-grid .cm-table td { padding: 5px 6px; }
+.drop-sp-grid .cm-table th { letter-spacing: 1px; padding: 6px 6px; }
+.drop-sp-grid .cm-table td.num { white-space: nowrap; }
+.drop-sp-grid tr.total td, .drop-sp-resumo tr.total td { font-weight: 800; border-top: 1.5px solid rgba(14,27,107,0.3); }
+.drop-sp-nota { font-size: 0.6rem; font-weight: 600; color: rgba(0,0,0,0.45); margin-top: 0.6rem; }
+.drop-rodape { font-size: 0.58rem; font-weight: 600; color: rgba(0,0,0,0.42); margin: -3rem 0 4rem; flex: none; }
 
 /* Responsivo (a capa tem o próprio @media junto do seu bloco) */
 @media (max-width: 768px) {
@@ -1064,13 +1144,13 @@ body {
         <h2 class="topics-title">Indicadores em <em>Destaque</em></h2>
     </div>
     <div class="topics-container">
-        <div class="topic-row" data-target="slide-roteiro">
-            <span class="topic-text" data-num="01">ROTEIRO</span>
+        <div class="topic-row" data-target="slide-drop">
+            <span class="topic-text" data-num="01">DROP BRASIL</span>
             <span class="topic-arrow">→</span>
             <div class="topic-truck"></div>
         </div>
-        <div class="topic-row" data-target="slide-vespertina">
-            <span class="topic-text" data-num="02">VESPERTINA</span>
+        <div class="topic-row" data-target="slide-roteiro">
+            <span class="topic-text" data-num="02">ROTEIRO</span>
             <span class="topic-arrow">→</span>
             <div class="topic-truck"></div>
         </div>
@@ -1079,13 +1159,167 @@ body {
             <span class="topic-arrow">→</span>
             <div class="topic-truck"></div>
         </div>
-        <div class="topic-row" data-target="slide-frescal">
-            <span class="topic-text" data-num="04">FRESCAL</span>
+        <div class="topic-row" data-target="slide-vespertina">
+            <span class="topic-text" data-num="04">VESPERTINA</span>
             <span class="topic-arrow">→</span>
             <div class="topic-truck"></div>
         </div>
     </div>
 
+</section>
+
+<!-- ============================================================
+     SLIDE — DROP BRASIL (crescimento de drops + oportunidades de dedicado)
+     Dados congelados: ago–out/2026 × mai–jul/2026, Tirolez + Levitare.
+     ============================================================ -->
+<section class="slide slide-indicators" id="slide-drop">
+    <div class="indicators-header">
+        <div class="indicators-meta">
+            <div class="kicker">Indicadores 2026 · Tirolez + Levitare</div>
+            <h2 class="indicators-title">DROP BRASIL</h2>
+        </div>
+        <div class="indicators-controls">
+            <div class="drop-periodo">AGO–OUT/2026 × MAI–JUL</div>
+        </div>
+    </div>
+    <div class="kpi-grid">
+        <div class="kpi-card" data-kpi="drop_tri" data-target="0" data-decimals="0">
+            <div class="kpi-card-header">
+                <div class="kpi-label">DROPS NO TRIMESTRE</div>
+                <span class="material-icons-round kpi-icon">place</span>
+            </div>
+            <div class="kpi-value"><span class="kpi-num">0</span></div>
+            <div class="kpi-sub" id="dropKpiTriSub">ago–out/2026</div>
+        </div>
+        <div class="kpi-card" data-kpi="drop_var" data-target="0" data-decimals="1">
+            <div class="kpi-card-header">
+                <div class="kpi-label">VARIAÇÃO DROPS/DIA</div>
+                <span class="material-icons-round kpi-icon">trending_flat</span>
+            </div>
+            <div class="kpi-value"><span class="kpi-num">0</span><span class="kpi-unit">%</span></div>
+            <div class="kpi-sub" id="dropKpiVarSub">x mai–jul</div>
+        </div>
+        <div class="kpi-card" data-kpi="drop_regiao" data-static="—">
+            <div class="kpi-card-header">
+                <div class="kpi-label">REGIÃO QUE MAIS CRESCEU</div>
+                <span class="material-icons-round kpi-icon">north_east</span>
+            </div>
+            <div class="kpi-value"><span class="kpi-num">—</span></div>
+            <div class="kpi-sub" id="dropKpiRegSub"></div>
+        </div>
+        <div class="kpi-card" data-kpi="drop_ded" data-target="0" data-decimals="0">
+            <div class="kpi-card-header">
+                <div class="kpi-label">POTENCIAL DE DEDICADO</div>
+                <span class="material-icons-round kpi-icon">local_shipping</span>
+            </div>
+            <div class="kpi-value"><span class="kpi-num">0</span><span class="kpi-unit">t</span></div>
+            <div class="kpi-sub" id="dropKpiDedSub"></div>
+        </div>
+    </div>
+
+    <!-- Mapa + oportunidades de dedicado -->
+    <div class="cm-charts-row drop-main">
+        <div class="cm-chart-card drop-map-card">
+            <div class="cm-chart-title"><span class="dot"></span>Variação de drops/dia por estado</div>
+            <div class="drop-map-wrap">
+                <svg id="dropMapa" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mapa do Brasil: variação de drops por estado"></svg>
+                <div class="drop-map-erro" id="dropMapaErro">Mapa indisponível sem conexão com a internet.<br>Os números do slide continuam válidos.</div>
+                <div class="drop-tip" id="dropTip"></div>
+            </div>
+            <div class="drop-legend">
+                <span><i style="background:#17804F"></i>+20% ou mais</span>
+                <span><i style="background:#6BB48D"></i>+5% a +20%</span>
+                <span><i style="background:#CFE6D8"></i>0% a +5%</span>
+                <span><i style="background:#F2C4CB"></i>0% a −8%</span>
+                <span><i style="background:#E07587"></i>abaixo de −8%</span>
+                <span><i class="tracejado"></i>potencial de dedicado</span>
+            </div>
+        </div>
+        <div class="cm-chart-card drop-ded-card">
+            <div class="cm-chart-title"><span class="dot"></span>Oportunidades de carga dedicada
+                <span class="drop-filtro"><span id="dropFiltroLbl">Todos os estados</span>
+                    <button type="button" class="drop-limpar" id="dropLimpar" hidden>Limpar</button></span>
+            </div>
+            <div class="drop-regra">Fora SP · entregas de 5 t ou mais · 2 ou mais no trimestre · sem roteirização, O Próprio, APK, Framento e dedicados atuais · clique no estado para filtrar</div>
+            <div class="cm-table-wrap">
+                <table class="cm-table" id="dropTabelaDed">
+                    <thead><tr>
+                        <th>UF</th><th>CLIENTE</th><th>CIDADE</th><th>TRANSPORTADORA</th>
+                        <th class="num" title="Entregas de 5 t ou mais no trimestre">ENTR. ≥ 5 T</th><th class="num">MESES</th>
+                        <th class="num">PESO</th><th class="num" title="Média das entregas de 5 t ou mais">MÉDIA</th><th class="num" title="Média de todas as entregas do cliente no trimestre">MÉDIA GERAL</th>
+                    </tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contexto do ano: drops/dia mês a mês (jan–out/2026); a faixa marca o trimestre comparado -->
+    <div class="cm-sem-title">
+        <span class="cm-sem-badge">Ano</span>
+        <span class="cm-sem-sub">Drops por dia com saída · jan–out/2026 · faixa = trimestre comparado (ago–out)</span>
+    </div>
+    <div class="drop-ano-grid" id="dropAnoGrid"></div>
+    <div class="cm-chart-card drop-comp">
+        <div class="cm-chart-title"><span class="dot"></span>O que muda em relação à análise de 3 meses</div>
+        <table class="cm-table" id="dropTabelaComp">
+            <thead><tr>
+                <th></th>
+                <th>ÚLTIMOS 3 MESES · AGO–OUT × MAI–JUL</th>
+                <th>ANO ATÉ OUTUBRO · AGO–OUT × JAN–MAR</th>
+            </tr></thead>
+            <tbody></tbody>
+        </table>
+        <div class="drop-comp-nota">Variação dos drops por dia com saída. No ano, a base jan–mar inclui o início do vale de março/abril, por isso o crescimento aparece maior: parte dele é recuperação.</div>
+    </div>
+
+    <!-- Detalhe por estado e região -->
+    <div class="cm-sem-title">
+        <span class="cm-sem-badge">Estados</span>
+        <span class="cm-sem-sub">Drops por mês · ago–out/2026 × mai–jul/2026 · variação por dia com saída</span>
+    </div>
+    <div class="cm-charts-row drop-detail">
+        <div class="cm-chart-card drop-uf-card">
+            <div class="cm-chart-title"><span class="dot"></span>Drops por estado · maior ganho primeiro</div>
+            <table class="cm-table" id="dropTabelaUF">
+                <thead><tr>
+                    <th>UF</th><th class="num">AGO</th><th class="num">SET</th><th class="num">OUT</th>
+                    <th class="num">MAI–JUL</th><th class="num">AGO–OUT</th><th class="num">VARIAÇÃO</th>
+                    <th class="num">DROPS/DIA</th><th class="num">PESO (T)</th>
+                </tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div class="cm-chart-card">
+            <div class="cm-chart-title"><span class="dot"></span>Regiões e potencial de dedicado</div>
+            <div class="drop-sub-tit">Por região</div>
+            <table class="cm-table" id="dropTabelaReg">
+                <thead><tr><th>REGIÃO</th><th class="num">AGO–OUT</th><th class="num">VARIAÇÃO</th><th class="num">DROPS/DIA</th></tr></thead>
+                <tbody></tbody>
+            </table>
+            <div class="drop-sub-tit">Potencial de dedicado por estado</div>
+            <table class="cm-table" id="dropTabelaDedUF">
+                <thead><tr><th>UF</th><th class="num">CLIENTES</th><th class="num">ENTREGAS</th><th class="num">PESO</th><th class="num">MÉDIA/ENTREGA</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+    <!-- SP: regiões candidatas a operação própria (fracionado, sem Assaí/Atacadão) -->
+    <div class="cm-sem-title">
+        <span class="cm-sem-badge">SP · Regiões</span>
+        <span class="cm-sem-sub">Fracionado por cidade · média semanal · ago–out/2026</span>
+    </div>
+    <div class="cm-chart-card drop-sp-resumo">
+        <div class="cm-chart-title"><span class="dot"></span>Resumo por região</div>
+        <table class="cm-table" id="dropTabelaSpResumo">
+            <thead><tr><th>REGIÃO</th><th class="num">CLIENTES</th><th class="num">PESO/SEMANA</th><th class="num">ENTREGAS/SEMANA</th><th class="num">KG/ENTREGA</th></tr></thead>
+            <tbody></tbody>
+        </table>
+        <div class="drop-sp-nota" id="dropSpNota"></div>
+    </div>
+    <div class="drop-sp-grid" id="dropSpGrid"></div>
+
+    <div class="drop-rodape">Drop = cliente atendido no dia (DATA SAÍDA + COD. CLIENTE) · base NF · empresas Tirolez (09) e Levitare (30) · sem transferências internas · dados congelados para esta apresentação.</div>
 </section>
 
 <!-- ============================================================
@@ -1610,93 +1844,15 @@ body {
 
 </section>
 
-<!-- ============================================================
-     SLIDE 6 — INDICADORES: FRESCAL
-     ============================================================ -->
-<section class="slide slide-indicators" id="slide-frescal">
-    <div class="indicators-header">
-        <div class="indicators-meta">
-            <div class="kicker">Indicadores 2026</div>
-            <h2 class="indicators-title">FRESCAL</h2>
-        </div>
-        <div class="indicators-month">MAIO / 2026</div>
-    </div>
-    <div class="kpi-grid">
-        <div class="kpi-card" data-kpi="fresc_veiculos" data-target="0" data-decimals="0">
-            <div class="kpi-card-header">
-                <div class="kpi-label">QTD. VEÍCULOS</div>
-                <span class="material-icons-round kpi-icon">local_shipping</span>
-            </div>
-            <div class="kpi-value"><span class="kpi-num">0</span></div>
-            <div class="kpi-sub">veículos frescal</div>
-        </div>
-        <div class="kpi-card" data-kpi="fresc_entregas" data-target="0" data-decimals="0">
-            <div class="kpi-card-header">
-                <div class="kpi-label">QTD. ENTREGAS</div>
-                <span class="material-icons-round kpi-icon">inventory_2</span>
-            </div>
-            <div class="kpi-value"><span class="kpi-num">0</span></div>
-            <div class="kpi-sub">entregas realizadas</div>
-        </div>
-        <div class="kpi-card" data-kpi="fresc_peso" data-target="0" data-decimals="1">
-            <div class="kpi-card-header">
-                <div class="kpi-label">PESO TOTAL</div>
-                <span class="material-icons-round kpi-icon">scale</span>
-            </div>
-            <div class="kpi-value"><span class="kpi-num">0</span><span class="kpi-unit">Tons</span></div>
-            <div class="kpi-sub">tons transportadas</div>
-        </div>
-        <div class="kpi-card" data-kpi="fresc_ocupacao" data-target="0" data-decimals="0">
-            <div class="kpi-card-header">
-                <div class="kpi-label">OCUPAÇÃO</div>
-                <span class="material-icons-round kpi-icon">donut_large</span>
-            </div>
-            <div class="kpi-value"><span class="kpi-num">0</span><span class="kpi-unit">%</span></div>
-            <div class="kpi-sub">ocupação média</div>
-        </div>
-        <div class="kpi-card" data-kpi="fresc_real_kg" data-target="0" data-decimals="2">
-            <div class="kpi-card-header">
-                <div class="kpi-label">R$ / KG</div>
-                <span class="material-icons-round kpi-icon">speed</span>
-            </div>
-            <div class="kpi-value"><span class="kpi-unit">R$</span><span class="kpi-num">0</span></div>
-            <div class="kpi-sub">custo por kg transportado</div>
-        </div>
-    </div>
-
-    <!-- Gráfico + Tabela -->
-    <div class="cm-charts-row">
-        <div class="cm-chart-card cm-half-chart">
-            <div class="cm-chart-title"><span class="dot"></span>Real Kg por Dia</div>
-            <div class="cm-chart-wrap">
-                <canvas id="cmChartFrescRealKg"></canvas>
-            </div>
-        </div>
-        <div class="cm-chart-card cm-half-table">
-            <div class="cm-chart-title"><span class="dot"></span>Distribuição do Mês</div>
-            <div class="cm-table-wrap">
-                <table class="cm-table" id="cmTableFrescVeiculo">
-                    <thead><tr>
-                        <th>VEÍCULO</th>
-                        <th class="num">QTD. VEÍCULOS</th>
-                        <th class="num">MÉD. ENTREGAS</th>
-                        <th class="num">MÉD. PESO</th>
-                        <th class="num">MÉD. OCUPAÇÃO</th>
-                        <th class="num">REAL KG</th>
-                    </tr></thead>
-                    <tbody></tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
-</section>
 
 <!-- LIBS -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"
         onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js';document.head.appendChild(s)"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"
         onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.7/chart.umd.min.js';document.head.appendChild(s)"></script>
+<!-- D3: só desenha o mapa do slide Drop Brasil (contorno dos estados vem online) -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7.8.5/dist/d3.min.js"
+        onerror="var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js';document.head.appendChild(s)"></script>
 
 <script>
 /* ============================================================
@@ -1827,9 +1983,313 @@ function buildMonthSelect(sel) {
 }
 
 /* ============================================================
+   DROP BRASIL — dados congelados (gerados da base NF + Dedicados.xlsx).
+   ago–out/2026 × mai–jul/2026 · Tirolez + Levitare. O seletor de mês
+   da capa não altera este slide.
+   ============================================================ */
+const DROP_DADOS = {"periodo":"ago–out/2026 × mai–jul/2026","diasA":76,"diasB":77,"brasil":{"k":"BR","ago":22001,"set":21261,"out":21454,"ant":65566,"atu":64716,"var":0.0,"dDia":0.0,"pesoT":15500.3},"regioes":[{"k":"Centro-Oeste","ago":883,"set":846,"out":843,"ant":2325,"atu":2572,"var":12.1,"dDia":3.6,"pesoT":389.6},{"k":"Nordeste","ago":1850,"set":1669,"out":2042,"ant":5105,"atu":5561,"var":10.4,"dDia":6.9,"pesoT":2218.7},{"k":"Norte","ago":401,"set":379,"out":438,"ant":1115,"atu":1218,"var":10.7,"dDia":1.5,"pesoT":345.8},{"k":"Sudeste","ago":16422,"set":15983,"out":16045,"ant":49662,"atu":48450,"var":-1.2,"dDia":-7.5,"pesoT":11776.8},{"k":"Sul","ago":2445,"set":2384,"out":2086,"ant":7359,"atu":6915,"var":-4.8,"dDia":-4.6,"pesoT":769.4}],"ufs":[{"k":"AC","ago":5,"set":9,"out":13,"ant":30,"atu":27,"var":-8.8,"dDia":-0.0,"pesoT":3.0},{"k":"AL","ago":123,"set":134,"out":132,"ant":348,"atu":389,"var":13.3,"dDia":0.6,"pesoT":166.2},{"k":"AM","ago":117,"set":104,"out":86,"ant":281,"atu":307,"var":10.7,"dDia":0.4,"pesoT":60.6},{"k":"AP","ago":20,"set":16,"out":32,"ant":46,"atu":68,"var":49.8,"dDia":0.3,"pesoT":37.6},{"k":"BA","ago":925,"set":788,"out":1067,"ant":2717,"atu":2780,"var":3.7,"dDia":1.3,"pesoT":816.0},{"k":"CE","ago":153,"set":115,"out":151,"ant":355,"atu":419,"var":19.6,"dDia":0.9,"pesoT":112.3},{"k":"DF","ago":262,"set":306,"out":249,"ant":627,"atu":817,"var":32.0,"dDia":2.6,"pesoT":165.5},{"k":"ES","ago":284,"set":328,"out":356,"ant":989,"atu":968,"var":-0.8,"dDia":-0.1,"pesoT":78.7},{"k":"GO","ago":369,"set":295,"out":344,"ant":951,"atu":1008,"var":7.4,"dDia":0.9,"pesoT":143.4},{"k":"MA","ago":38,"set":15,"out":41,"ant":73,"atu":94,"var":30.5,"dDia":0.3,"pesoT":66.0},{"k":"MG","ago":511,"set":670,"out":578,"ant":2037,"atu":1759,"var":-12.5,"dDia":-3.3,"pesoT":188.7},{"k":"MS","ago":110,"set":132,"out":94,"ant":338,"atu":336,"var":0.7,"dDia":0.0,"pesoT":37.6},{"k":"MT","ago":142,"set":113,"out":156,"ant":409,"atu":411,"var":1.8,"dDia":0.1,"pesoT":43.1},{"k":"PA","ago":157,"set":150,"out":185,"ant":419,"atu":492,"var":19.0,"dDia":1.0,"pesoT":179.0},{"k":"PB","ago":123,"set":109,"out":109,"ant":300,"atu":341,"var":15.2,"dDia":0.6,"pesoT":166.2},{"k":"PE","ago":223,"set":265,"out":225,"ant":599,"atu":713,"var":20.6,"dDia":1.6,"pesoT":565.6},{"k":"PI","ago":44,"set":28,"out":62,"ant":143,"atu":134,"var":-5.1,"dDia":-0.1,"pesoT":46.5},{"k":"PR","ago":1056,"set":1156,"out":1024,"ant":3261,"atu":3236,"var":0.5,"dDia":0.2,"pesoT":341.1},{"k":"RJ","ago":1724,"set":1602,"out":1682,"ant":4578,"atu":5008,"var":10.8,"dDia":6.4,"pesoT":963.4},{"k":"RN","ago":143,"set":130,"out":167,"ant":331,"atu":440,"var":34.7,"dDia":1.5,"pesoT":213.5},{"k":"RO","ago":35,"set":29,"out":48,"ant":118,"atu":112,"var":-3.8,"dDia":-0.1,"pesoT":14.9},{"k":"RR","ago":24,"set":32,"out":35,"ant":101,"atu":91,"var":-8.7,"dDia":-0.1,"pesoT":25.5},{"k":"RS","ago":440,"set":388,"out":353,"ant":1382,"atu":1181,"var":-13.4,"dDia":-2.4,"pesoT":199.6},{"k":"SC","ago":949,"set":840,"out":709,"ant":2716,"atu":2498,"var":-6.8,"dDia":-2.4,"pesoT":228.8},{"k":"SE","ago":78,"set":85,"out":88,"ant":239,"atu":251,"var":6.4,"dDia":0.2,"pesoT":66.4},{"k":"SP","ago":13903,"set":13383,"out":13429,"ant":42058,"atu":40715,"var":-1.9,"dDia":-10.5,"pesoT":10546.0},{"k":"TO","ago":43,"set":39,"out":39,"ant":120,"atu":121,"var":2.2,"dDia":0.0,"pesoT":25.1}],"clientes":[{"uf":"BA","cliente":"TOP ALTO ALIMEN","cidade":"SALVADOR","transp":"BORA TRANSPORTE","ent":9,"meses":3,"pesoT":171.859,"mediaT":19.095,"maxT":37.383,"entTodas":16,"mediaTodasT":11.366},{"uf":"RJ","cliente":"ZONA SUL ESTOQU","cidade":"RIO DE JANEIRO","transp":"TRANSDALLA RIO","ent":7,"meses":3,"pesoT":96.839,"mediaT":13.834,"maxT":18.913,"entTodas":19,"mediaTodasT":6.452},{"uf":"PE","cliente":"MANIHOT BRASIL","cidade":"RECIFE","transp":"BORA TRANSPORTE","ent":11,"meses":3,"pesoT":70.216,"mediaT":6.383,"maxT":10.313,"entTodas":35,"mediaTodasT":3.297},{"uf":"RJ","cliente":"NATURAL DA TERR","cidade":"RIO DE JANEIRO","transp":"TRANSDALLA RIO","ent":10,"meses":3,"pesoT":69.122,"mediaT":6.912,"maxT":9.313,"entTodas":21,"mediaTodasT":3.986},{"uf":"RJ","cliente":"GUANABARA CENTR","cidade":"RIO DE JANEIRO","transp":"TRANSDALLA RIO","ent":5,"meses":2,"pesoT":66.006,"mediaT":13.201,"maxT":14.939,"entTodas":7,"mediaTodasT":11.559},{"uf":"PE","cliente":"600 CD NOVO ATA","cidade":"MORENO","transp":"BORA TRANSPORTE","ent":4,"meses":3,"pesoT":57.986,"mediaT":14.497,"maxT":24.122,"entTodas":16,"mediaTodasT":3.998},{"uf":"AL","cliente":"DIST.MASCARENHA","cidade":"MACEIO","transp":"BORA TRANSPORTE","ent":6,"meses":3,"pesoT":56.577,"mediaT":9.43,"maxT":16.885,"entTodas":21,"mediaTodasT":3.701},{"uf":"CE","cliente":"SUP.SAO LUIZ 01","cidade":"FORTALEZA","transp":"BORA TRANSPORTE","ent":7,"meses":3,"pesoT":42.814,"mediaT":6.116,"maxT":7.743,"entTodas":18,"mediaTodasT":2.899},{"uf":"PE","cliente":"DIA DIST","cidade":"MORENO","transp":"BORA TRANSPORTE","ent":3,"meses":2,"pesoT":38.646,"mediaT":12.882,"maxT":16.71,"entTodas":3,"mediaTodasT":12.882},{"uf":"PE","cliente":"PRASO PLATAFORM","cidade":"CABO DE SANTO AGOSTINHO","transp":"BORA TRANSPORTE","ent":3,"meses":2,"pesoT":22.569,"mediaT":7.523,"maxT":9.222,"entTodas":8,"mediaTodasT":4.112},{"uf":"RS","cliente":"RIGHI CD","cidade":"SANTANA DO LIVRAMENTO","transp":"TRANSFRIOS SP","ent":3,"meses":2,"pesoT":19.431,"mediaT":6.477,"maxT":6.481,"entTodas":5,"mediaTodasT":4.324},{"uf":"PA","cliente":"LIDER CDAM","cidade":"BELEM","transp":"TAFF BRASIL","ent":3,"meses":2,"pesoT":18.736,"mediaT":6.245,"maxT":7.038,"entTodas":13,"mediaTodasT":2.436},{"uf":"RJ","cliente":"TOP ALTO RJ","cidade":"DUQUE DE CAXIAS","transp":"TRANSDALLA RIO","ent":2,"meses":2,"pesoT":16.859,"mediaT":8.43,"maxT":10.832,"entTodas":20,"mediaTodasT":1.55},{"uf":"MA","cliente":"CD MATEUS MA","cidade":"SAO LUIS","transp":"BORBON TRANSPOR","ent":2,"meses":2,"pesoT":14.625,"mediaT":7.312,"maxT":9.077,"entTodas":2,"mediaTodasT":7.312},{"uf":"SC","cliente":"CD MERCOCENTRO","cidade":"BIGUACU","transp":"TRANSFRIOS SP","ent":2,"meses":2,"pesoT":13.424,"mediaT":6.712,"maxT":8.071,"entTodas":27,"mediaTodasT":0.986},{"uf":"PB","cliente":"LIDER COMERCIO","cidade":"JOAO PESSOA","transp":"BORA TRANSPORTE","ent":2,"meses":2,"pesoT":13.13,"mediaT":6.565,"maxT":7.428,"entTodas":16,"mediaTodasT":1.917},{"uf":"BA","cliente":"FRIOS SANTANA","cidade":"SALVADOR","transp":"BORA TRANSPORTE","ent":2,"meses":2,"pesoT":12.744,"mediaT":6.372,"maxT":6.765,"entTodas":6,"mediaTodasT":2.89}],"mensal":{"meses":["2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"],"dias":[25,22,26,26,26,26,25,25,25,26],"drops":{"Brasil":[21156,17608,18865,16974,21639,22381,21546,22001,21261,21454],"Sudeste":[16346,13829,15130,13261,16158,17297,16207,16422,15983,16045],"Sul":[2100,1592,1564,1425,2395,2533,2431,2445,2384,2086],"Nordeste":[1815,1457,1281,1497,1981,1494,1630,1850,1669,2042],"Centro-Oeste":[562,420,512,493,710,723,892,883,846,843],"Norte":[333,310,378,298,395,334,386,401,379,438]}},"ano":{"diasJM":73,"diasAO":76,"brasil":{"k":"BR","jm":57629,"ao":64716,"var":7.9,"dDia":62.1},"regioes":[{"k":"Centro-Oeste","jm":1494,"ao":2572,"var":65.4,"dDia":13.4},{"k":"Nordeste","jm":4553,"ao":5561,"var":17.3,"dDia":10.8},{"k":"Norte","jm":1021,"ao":1218,"var":14.6,"dDia":2.0},{"k":"Sudeste","jm":45305,"ao":48450,"var":2.7,"dDia":16.9},{"k":"Sul","jm":5256,"ao":6915,"var":26.4,"dDia":19.0}],"ufs":[{"k":"AC","jm":16,"ao":27,"var":62.1,"dDia":0.1},{"k":"AL","jm":309,"ao":389,"var":20.9,"dDia":0.9},{"k":"AM","jm":280,"ao":307,"var":5.3,"dDia":0.2},{"k":"AP","jm":44,"ao":68,"var":48.4,"dDia":0.3},{"k":"BA","jm":2213,"ao":2780,"var":20.7,"dDia":6.3},{"k":"CE","jm":483,"ao":419,"var":-16.7,"dDia":-1.1},{"k":"DF","jm":423,"ao":817,"var":85.5,"dDia":5.0},{"k":"ES","jm":620,"ao":968,"var":50.0,"dDia":4.2},{"k":"GO","jm":685,"ao":1008,"var":41.3,"dDia":3.9},{"k":"MA","jm":63,"ao":94,"var":43.3,"dDia":0.4},{"k":"MG","jm":1720,"ao":1759,"var":-1.8,"dDia":-0.4},{"k":"MS","jm":222,"ao":336,"var":45.4,"dDia":1.4},{"k":"MT","jm":164,"ao":411,"var":140.7,"dDia":3.2},{"k":"PA","jm":427,"ao":492,"var":10.7,"dDia":0.6},{"k":"PB","jm":220,"ao":341,"var":48.9,"dDia":1.5},{"k":"PE","jm":596,"ao":713,"var":14.9,"dDia":1.2},{"k":"PI","jm":128,"ao":134,"var":0.6,"dDia":0.0},{"k":"PR","jm":2030,"ao":3236,"var":53.1,"dDia":14.8},{"k":"RJ","jm":4350,"ao":5008,"var":10.6,"dDia":6.3},{"k":"RN","jm":365,"ao":440,"var":15.8,"dDia":0.8},{"k":"RO","jm":67,"ao":112,"var":60.6,"dDia":0.6},{"k":"RR","jm":101,"ao":91,"var":-13.5,"dDia":-0.2},{"k":"RS","jm":1032,"ao":1181,"var":9.9,"dDia":1.4},{"k":"SC","jm":2194,"ao":2498,"var":9.4,"dDia":2.8},{"k":"SE","jm":176,"ao":251,"var":37.0,"dDia":0.9},{"k":"SP","jm":38615,"ao":40715,"var":1.3,"dDia":6.8},{"k":"TO","jm":86,"ao":121,"var":35.1,"dDia":0.4}]},"spRegioes":{"semanas":13.14,"regioes":[{"k":"Campinas e entorno","clientes":298,"entregas":3038,"pesoT":474.042,"pesoSemT":36.068,"entSem":231.15,"kgEnt":156.0},{"k":"Sorocaba e entorno","clientes":127,"entregas":1288,"pesoT":190.102,"pesoSemT":14.464,"entSem":98.0,"kgEnt":147.6},{"k":"São José dos Campos e entorno","clientes":149,"entregas":906,"pesoT":103.527,"pesoSemT":7.877,"entSem":68.93,"kgEnt":114.3}],"cidades":{"Campinas e entorno":[{"k":"CAMPINAS","clientes":111,"entregas":1048,"pesoT":152.632,"pesoSemT":11.613,"entSem":79.74,"kgEnt":145.6},{"k":"INDAIATUBA","clientes":28,"entregas":307,"pesoT":49.86,"pesoSemT":3.794,"entSem":23.36,"kgEnt":162.4},{"k":"SUMARE","clientes":19,"entregas":200,"pesoT":35.955,"pesoSemT":2.736,"entSem":15.22,"kgEnt":179.8},{"k":"ITATIBA","clientes":7,"entregas":128,"pesoT":30.755,"pesoSemT":2.34,"entSem":9.74,"kgEnt":240.3},{"k":"AMERICANA","clientes":21,"entregas":225,"pesoT":28.617,"pesoSemT":2.177,"entSem":17.12,"kgEnt":127.2},{"k":"SANTA BARBARA D OESTE","clientes":16,"entregas":168,"pesoT":28.566,"pesoSemT":2.173,"entSem":12.78,"kgEnt":170.0},{"k":"VALINHOS","clientes":22,"entregas":237,"pesoT":26.911,"pesoSemT":2.048,"entSem":18.03,"kgEnt":113.5},{"k":"HORTOLANDIA","clientes":10,"entregas":95,"pesoT":23.708,"pesoSemT":1.804,"entSem":7.23,"kgEnt":249.6},{"k":"VINHEDO","clientes":15,"entregas":174,"pesoT":22.882,"pesoSemT":1.741,"entSem":13.24,"kgEnt":131.5},{"k":"NOVA ODESSA","clientes":6,"entregas":62,"pesoT":19.977,"pesoSemT":1.52,"entSem":4.72,"kgEnt":322.2},{"k":"PAULINIA","clientes":11,"entregas":96,"pesoT":16.661,"pesoSemT":1.268,"entSem":7.3,"kgEnt":173.5},{"k":"ITUPEVA","clientes":8,"entregas":77,"pesoT":11.816,"pesoSemT":0.899,"entSem":5.86,"kgEnt":153.5},{"k":"COSMOPOLIS","clientes":4,"entregas":60,"pesoT":10.121,"pesoSemT":0.77,"entSem":4.57,"kgEnt":168.7},{"k":"MONTE MOR","clientes":2,"entregas":18,"pesoT":7.415,"pesoSemT":0.564,"entSem":1.37,"kgEnt":411.9},{"k":"PEDREIRA","clientes":5,"entregas":56,"pesoT":3.68,"pesoSemT":0.28,"entSem":4.26,"kgEnt":65.7},{"k":"JAGUARIUNA","clientes":7,"entregas":53,"pesoT":2.085,"pesoSemT":0.159,"entSem":4.03,"kgEnt":39.3},{"k":"ENGENHEIRO COELHO","clientes":1,"entregas":7,"pesoT":1.522,"pesoSemT":0.116,"entSem":0.53,"kgEnt":217.5},{"k":"HOLAMBRA","clientes":1,"entregas":8,"pesoT":0.367,"pesoSemT":0.028,"entSem":0.61,"kgEnt":45.8},{"k":"SANTO ANTONIO DE POSSE","clientes":2,"entregas":13,"pesoT":0.287,"pesoSemT":0.022,"entSem":0.99,"kgEnt":22.1},{"k":"ARTUR NOGUEIRA","clientes":2,"entregas":6,"pesoT":0.226,"pesoSemT":0.017,"entSem":0.46,"kgEnt":37.7}],"São José dos Campos e entorno":[{"k":"SAO JOSE DOS CAMPOS","clientes":81,"entregas":491,"pesoT":61.236,"pesoSemT":4.659,"entSem":37.36,"kgEnt":124.7},{"k":"TAUBATE","clientes":30,"entregas":198,"pesoT":19.132,"pesoSemT":1.456,"entSem":15.07,"kgEnt":96.6},{"k":"JACAREI","clientes":19,"entregas":138,"pesoT":13.291,"pesoSemT":1.011,"entSem":10.5,"kgEnt":96.3},{"k":"JAMBEIRO","clientes":1,"entregas":6,"pesoT":4.389,"pesoSemT":0.334,"entSem":0.46,"kgEnt":731.5},{"k":"CACAPAVA","clientes":13,"entregas":41,"pesoT":3.271,"pesoSemT":0.249,"entSem":3.12,"kgEnt":79.8},{"k":"PARAIBUNA","clientes":1,"entregas":11,"pesoT":1.328,"pesoSemT":0.101,"entSem":0.84,"kgEnt":120.7},{"k":"TREMEMBE","clientes":4,"entregas":21,"pesoT":0.882,"pesoSemT":0.067,"entSem":1.6,"kgEnt":42.0}],"Sorocaba e entorno":[{"k":"SOROCABA","clientes":51,"entregas":473,"pesoT":46.004,"pesoSemT":3.5,"entSem":35.99,"kgEnt":97.3},{"k":"SAO ROQUE","clientes":14,"entregas":159,"pesoT":40.227,"pesoSemT":3.061,"entSem":12.1,"kgEnt":253.0},{"k":"SALTO","clientes":12,"entregas":160,"pesoT":22.124,"pesoSemT":1.683,"entSem":12.17,"kgEnt":138.3},{"k":"IBIUNA","clientes":9,"entregas":80,"pesoT":20.466,"pesoSemT":1.557,"entSem":6.09,"kgEnt":255.8},{"k":"BOITUVA","clientes":8,"entregas":76,"pesoT":16.054,"pesoSemT":1.222,"entSem":5.78,"kgEnt":211.2},{"k":"ITU","clientes":10,"entregas":122,"pesoT":13.797,"pesoSemT":1.05,"entSem":9.28,"kgEnt":113.1},{"k":"PORTO FELIZ","clientes":6,"entregas":49,"pesoT":11.407,"pesoSemT":0.868,"entSem":3.73,"kgEnt":232.8},{"k":"VOTORANTIM","clientes":6,"entregas":47,"pesoT":6.526,"pesoSemT":0.497,"entSem":3.58,"kgEnt":138.8},{"k":"SALTO DE PIRAPORA","clientes":2,"entregas":35,"pesoT":5.37,"pesoSemT":0.409,"entSem":2.66,"kgEnt":153.4},{"k":"MAIRINQUE","clientes":3,"entregas":30,"pesoT":4.169,"pesoSemT":0.317,"entSem":2.28,"kgEnt":139.0},{"k":"PIEDADE","clientes":3,"entregas":35,"pesoT":2.479,"pesoSemT":0.189,"entSem":2.66,"kgEnt":70.8},{"k":"ALUMINIO","clientes":2,"entregas":20,"pesoT":1.434,"pesoSemT":0.109,"entSem":1.52,"kgEnt":71.7},{"k":"ARACOIABA DA SERRA","clientes":1,"entregas":2,"pesoT":0.046,"pesoSemT":0.003,"entSem":0.15,"kgEnt":22.8}]}}};
+const DROP_GEO_URLS = [
+    'https://cdn.jsdelivr.net/gh/codeforamerica/click_that_hood@master/public/data/brazil-states.geojson',
+    'https://raw.githubusercontent.com/codeforamerica/click_that_hood/master/public/data/brazil-states.geojson',
+];
+const UF_NOMES = {
+    AC:'Acre', AL:'Alagoas', AP:'Amapá', AM:'Amazonas', BA:'Bahia', CE:'Ceará', DF:'Distrito Federal',
+    ES:'Espírito Santo', GO:'Goiás', MA:'Maranhão', MT:'Mato Grosso', MS:'Mato Grosso do Sul',
+    MG:'Minas Gerais', PA:'Pará', PB:'Paraíba', PR:'Paraná', PE:'Pernambuco', PI:'Piauí',
+    RJ:'Rio de Janeiro', RN:'Rio Grande do Norte', RS:'Rio Grande do Sul', RO:'Rondônia',
+    RR:'Roraima', SC:'Santa Catarina', SP:'São Paulo', SE:'Sergipe', TO:'Tocantins',
+};
+let dropUfSel = null;
+
+const dropN0 = v => Number(v || 0).toLocaleString('pt-BR', { maximumFractionDigits: 0 });
+const dropN1 = v => Number(v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const dropPct = v => v == null ? '—' : (v > 0 ? '+' : '') + dropN1(v) + '%';
+const dropSemAcento = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const dropUfPorNome = Object.fromEntries(Object.entries(UF_NOMES).map(([uf, n]) => [dropSemAcento(n), uf]));
+const dropUfDaFeature = f => {
+    const p = f.properties || {};
+    return p.sigla || dropUfPorNome[dropSemAcento(p.name || p.nome)] || null;
+};
+function dropCor(v) {
+    if (v == null) return '#E1DDD1';
+    if (v >= 20) return '#17804F';
+    if (v >= 5)  return '#6BB48D';
+    if (v >= 0)  return '#CFE6D8';
+    if (v > -8)  return '#F2C4CB';
+    return '#E07587';
+}
+function dropBarraVar(v, maxAbs) {
+    if (v == null) return '—';
+    const w = Math.max(3, Math.round(Math.min(Math.abs(v), maxAbs) / maxAbs * 60));
+    return `<span class="drop-var ${v >= 0 ? 'pos' : 'neg'}"><span class="barra" style="width:${w}px"></span>${dropPct(v)}</span>`;
+}
+
+function dropKpis() {
+    const D = DROP_DADOS, br = D.brasil;
+    const card = k => document.querySelector(`#slide-drop .kpi-card[data-kpi="${k}"]`);
+    card('drop_tri').dataset.target = br.atu;
+    document.getElementById('dropKpiTriSub').innerHTML =
+        `ago–out/2026 · <strong>${dropN0(br.atu / D.diasA)}</strong> drops/dia`;
+    card('drop_var').dataset.target = br.var;
+    document.getElementById('dropKpiVarSub').innerHTML =
+        `x mai–jul · ${dropN0(br.ant)} drops em ${D.diasB} dias`;
+    // Maior ganho em drops/dia (mesma ordem das tabelas), não o maior percentual
+    const reg = [...D.regioes].sort((a, b) => b.dDia - a.dDia)[0];
+    card('drop_regiao').dataset.static = reg.k.toUpperCase();
+    document.getElementById('dropKpiRegSub').innerHTML =
+        `<strong>${dropPct(reg.var)}</strong> · ${reg.dDia > 0 ? '+' : ''}${dropN1(reg.dDia)} drops/dia`;
+    const pesoDed = D.clientes.reduce((s, c) => s + c.pesoT, 0);
+    const ufsDed = new Set(D.clientes.map(c => c.uf)).size;
+    card('drop_ded').dataset.target = Math.round(pesoDed);
+    document.getElementById('dropKpiDedSub').innerHTML =
+        `<strong>${D.clientes.length}</strong> clientes recorrentes · ${ufsDed} estados · fora SP`;
+}
+
+function dropTabelaDed() {
+    const linhas = DROP_DADOS.clientes.filter(c => !dropUfSel || c.uf === dropUfSel);
+    const tb = document.querySelector('#dropTabelaDed tbody');
+    if (!linhas.length) {
+        tb.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:2rem;color:rgba(0,0,0,0.45)">${UF_NOMES[dropUfSel] || dropUfSel}: sem cliente com potencial de dedicado</td></tr>`;
+    } else {
+        const ent = linhas.reduce((s, c) => s + c.ent, 0), peso = linhas.reduce((s, c) => s + c.pesoT, 0);
+        tb.innerHTML = linhas.map(c => `<tr>
+            <td>${c.uf}</td><td class="cli">${c.cliente}</td><td>${c.cidade}</td><td>${c.transp}</td>
+            <td class="num">${c.ent}</td><td class="num">${c.meses}</td>
+            <td class="num">${dropN1(c.pesoT)} t</td><td class="num"><strong>${dropN1(c.mediaT)} t</strong></td>
+            <td class="num">${dropN1(c.mediaTodasT)} t</td></tr>`).join('') +
+            `<tr class="total"><td colspan="4">TOTAL · ${linhas.length} cliente${linhas.length > 1 ? 's' : ''}</td>
+            <td class="num">${ent}</td><td></td><td class="num">${dropN1(peso)} t</td>
+            <td class="num">${dropN1(peso / ent)} t</td><td></td></tr>`;
+    }
+    document.getElementById('dropFiltroLbl').textContent = dropUfSel ? UF_NOMES[dropUfSel] : 'Todos os estados';
+    document.getElementById('dropLimpar').hidden = !dropUfSel;
+    if (window.d3) {
+        d3.selectAll('#dropMapa .drop-uf').classed('sel', d => dropUfDaFeature(d) === dropUfSel);
+        d3.select('#dropMapa').classed('has-sel', !!dropUfSel);
+    }
+}
+
+function dropTabelasDetalhe() {
+    const D = DROP_DADOS;
+    const ufs = [...D.ufs].sort((a, b) => b.dDia - a.dDia);
+    const maxAbs = Math.max(...ufs.map(u => Math.abs(u.var || 0)), 1);
+    document.querySelector('#dropTabelaUF tbody').innerHTML = ufs.map(u => `<tr>
+        <td><strong>${u.k}</strong></td><td class="num">${dropN0(u.ago)}</td><td class="num">${dropN0(u.set)}</td>
+        <td class="num">${dropN0(u.out)}</td><td class="num">${dropN0(u.ant)}</td><td class="num"><strong>${dropN0(u.atu)}</strong></td>
+        <td class="num">${dropBarraVar(u.var, maxAbs)}</td><td class="num">${u.dDia > 0 ? '+' : ''}${dropN1(u.dDia)}</td>
+        <td class="num">${dropN0(u.pesoT)}</td></tr>`).join('');
+    const regs = [...D.regioes].sort((a, b) => b.dDia - a.dDia);
+    const maxReg = Math.max(...regs.map(r => Math.abs(r.var || 0)), 1);
+    document.querySelector('#dropTabelaReg tbody').innerHTML = regs.map(r => `<tr>
+        <td><strong>${r.k}</strong></td><td class="num">${dropN0(r.atu)}</td>
+        <td class="num">${dropBarraVar(r.var, maxReg)}</td><td class="num">${r.dDia > 0 ? '+' : ''}${dropN1(r.dDia)}</td></tr>`).join('');
+    const porUf = {};
+    D.clientes.forEach(c => {
+        const u = porUf[c.uf] || (porUf[c.uf] = { uf: c.uf, cli: 0, ent: 0, peso: 0 });
+        u.cli++; u.ent += c.ent; u.peso += c.pesoT;
+    });
+    document.querySelector('#dropTabelaDedUF tbody').innerHTML = Object.values(porUf)
+        .sort((a, b) => b.peso - a.peso).map(u => `<tr>
+        <td><strong>${u.uf}</strong></td><td class="num">${u.cli}</td><td class="num">${u.ent}</td>
+        <td class="num">${dropN1(u.peso)} t</td><td class="num">${dropN1(u.peso / u.ent)} t</td></tr>`).join('');
+}
+
+async function dropMapa() {
+    const erro = () => { document.getElementById('dropMapaErro').style.display = 'flex'; };
+    // O D3 pode vir pelo servidor reserva (onerror), que carrega depois: espera até 5 s
+    for (let i = 0; i < 20 && !window.d3; i++) await new Promise(r => setTimeout(r, 250));
+    if (!window.d3) return erro();
+    let geo = null;
+    for (const url of DROP_GEO_URLS) {
+        try { const r = await fetch(url); if (r.ok) { geo = await r.json(); break; } } catch (e) { /* tenta a próxima */ }
+    }
+    if (!geo) return erro();
+    const porUf = Object.fromEntries(DROP_DADOS.ufs.map(u => [u.k, u]));
+    const dedUf = {};
+    DROP_DADOS.clientes.forEach(c => { dedUf[c.uf] = (dedUf[c.uf] || 0) + 1; });
+    const svg = d3.select('#dropMapa');
+    const proj = d3.geoMercator().fitExtent([[12, 12], [588, 588]], geo);
+    const path = d3.geoPath(proj);
+    const tip = document.getElementById('dropTip');
+    const wrap = document.querySelector('#slide-drop .drop-map-wrap');
+    svg.selectAll('path').data(geo.features).join('path')
+        .attr('class', d => 'drop-uf' + (dedUf[dropUfDaFeature(d)] ? ' ded' : ''))
+        .attr('d', path)
+        .attr('fill', d => dropCor((porUf[dropUfDaFeature(d)] || {}).var))
+        .on('mousemove', (ev, d) => {
+            const uf = dropUfDaFeature(d), u = porUf[uf];
+            if (!u) return;
+            const r = wrap.getBoundingClientRect();
+            tip.style.display = 'block';
+            tip.style.left = Math.min(ev.clientX - r.left + 14, r.width - 190) + 'px';
+            tip.style.top  = (ev.clientY - r.top + 14) + 'px';
+            tip.innerHTML = `<b>${UF_NOMES[uf]} (${uf})</b> · ${dropPct(u.var)}<br>
+                ago ${dropN0(u.ago)} · set ${dropN0(u.set)} · out ${dropN0(u.out)}<br>
+                ${u.dDia > 0 ? '+' : ''}${dropN1(u.dDia)} drops/dia · ${dropN0(u.pesoT)} t no trimestre<br>
+                ${dedUf[uf] ? `<b>${dedUf[uf]}</b> cliente(s) com potencial de dedicado` : 'sem potencial de dedicado'}`;
+        })
+        .on('mouseleave', () => { tip.style.display = 'none'; })
+        .on('click', (ev, d) => {
+            const uf = dropUfDaFeature(d);
+            dropUfSel = dropUfSel === uf ? null : uf;
+            dropTabelaDed();
+        });
+    svg.selectAll('text').data(geo.features).join('text')
+        .attr('class', 'drop-uf-lb').attr('text-anchor', 'middle').attr('dy', '0.35em')
+        .attr('transform', d => `translate(${path.centroid(d)})`)
+        .text(d => dropUfDaFeature(d) || '');
+    dropTabelaDed();
+}
+
+// Evolução no ano: um gráfico por região (cada um na sua escala) + Brasil
+const DROP_MES_ABR = ['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const _dropCharts = {};
+// Faixa de fundo nos meses do trimestre comparado (ago–out)
+const dropFaixaTrimestre = {
+    id: 'dropFaixaTrimestre',
+    beforeDatasetsDraw(chart) {
+        const { ctx, chartArea: a, scales: { x } } = chart;
+        const meses = DROP_DADOS.mensal.meses;
+        const i0 = meses.indexOf('2026-08'), i1 = meses.indexOf('2026-10');
+        if (i0 < 0 || i1 < 0) return;
+        const meio = (x.getPixelForValue(1) - x.getPixelForValue(0)) / 2;
+        ctx.save();
+        ctx.fillStyle = 'rgba(240,197,46,0.16)';
+        ctx.fillRect(x.getPixelForValue(i0) - meio, a.top, x.getPixelForValue(i1) - x.getPixelForValue(i0) + 2 * meio, a.bottom - a.top);
+        ctx.restore();
+    },
+};
+function dropMontarGradeAno() {
+    const nomes = Object.keys(DROP_DADOS.mensal.drops);
+    document.getElementById('dropAnoGrid').innerHTML = nomes.map((n, i) => `
+        <div class="cm-chart-card">
+            <div class="cm-chart-title"><span class="dot"></span>${n}<span class="drop-ano-res" id="dropAnoRes${i}"></span></div>
+            <div class="cm-chart-wrap"><canvas id="dropAno${i}"></canvas></div>
+        </div>`).join('');
+}
+function dropGraficosAno() {
+    if (!window.Chart) return;
+    const M = DROP_DADOS.mensal;
+    const labels = M.meses.map(m => DROP_MES_ABR[parseInt(m.slice(5), 10) - 1]);
+    Object.entries(M.drops).forEach(([nome, drops], i) => {
+        const canvas = document.getElementById('dropAno' + i);
+        if (!canvas) return;
+        const porDia = drops.map((v, k) => M.dias[k] ? +(v / M.dias[k]).toFixed(1) : 0);
+        const iMin = porDia.indexOf(Math.min(...porDia));
+        const ult = porDia[porDia.length - 1];
+        document.getElementById('dropAnoRes' + i).innerHTML =
+            `jan ${dropN1(porDia[0])} · mín ${labels[iMin].toLowerCase()} ${dropN1(porDia[iMin])} · out <strong>${dropN1(ult)}</strong>`;
+        if (_dropCharts[i]) _dropCharts[i].destroy();
+        const ctx = canvas.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, 0, 170);
+        grad.addColorStop(0, 'rgba(14,27,107,0.18)');
+        grad.addColorStop(1, 'rgba(14,27,107,0.01)');
+        _dropCharts[i] = new Chart(ctx, {
+            type: 'line',
+            data: { labels, datasets: [{
+                label: 'Drops/dia', data: porDia,
+                borderColor: '#0E1B6B', backgroundColor: grad, borderWidth: 2.2, fill: true, tension: 0.35,
+                pointRadius: porDia.map((_, k) => k === iMin ? 5 : 2.5),
+                pointBackgroundColor: porDia.map((_, k) => k === iMin ? '#D0142C' : '#0E1B6B'),
+                pointBorderColor: '#fff', pointBorderWidth: 1.2, pointHoverRadius: 6,
+            }] },
+            options: {
+                responsive: true, maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        backgroundColor: 'rgba(255,255,255,0.98)', borderColor: 'rgba(14,27,107,0.18)', borderWidth: 1,
+                        padding: 10, cornerRadius: 8, titleColor: '#141833', bodyColor: '#4A4F6A',
+                        callbacks: {
+                            title: c => `${c[0].label}/2026 · ${M.dias[c[0].dataIndex]} dias com saída`,
+                            label: c => `${dropN1(c.raw)} drops/dia · ${dropN0(drops[c.dataIndex])} no mês`,
+                        },
+                    },
+                },
+                scales: {
+                    x: { grid: { display: false }, ticks: { color: '#6B7089', font: { size: 10, weight: '600' } }, border: { display: false } },
+                    y: { grid: { color: 'rgba(14,27,107,0.07)' }, ticks: { color: '#6B7089', font: { size: 10 }, maxTicksLimit: 4, callback: v => dropN0(v) }, border: { display: false } },
+                },
+            },
+            plugins: [dropFaixaTrimestre],
+        });
+    });
+}
+
+// Quadro comparativo: mesma leitura nas duas janelas (3 meses × ano até outubro)
+function dropComparacaoAno() {
+    const D = DROP_DADOS, A = D.ano;
+    const cel = (r, rotulo) => r
+        ? `<span class="${r.var >= 0 ? 'pos' : 'neg'}">${rotulo ? rotulo + ' ' : ''}${dropPct(r.var)}</span><small>${r.dDia > 0 ? '+' : ''}${dropN1(r.dDia)} drops/dia</small>`
+        : '—';
+    const topGanho = arr => [...arr].sort((a, b) => b.dDia - a.dDia)[0];
+    const topPct = arr => [...arr].sort((a, b) => b.var - a.var)[0];
+    const uf = (arr, k) => arr.find(u => u.k === k);
+    const linhas = [
+        ['Brasil', cel(D.brasil), cel(A.brasil)],
+        ['Região com maior ganho', cel(topGanho(D.regioes), topGanho(D.regioes).k), cel(topGanho(A.regioes), topGanho(A.regioes).k)],
+        ['Região com maior alta percentual', cel(topPct(D.regioes), topPct(D.regioes).k), cel(topPct(A.regioes), topPct(A.regioes).k)],
+        ['PR', cel(uf(D.ufs, 'PR')), cel(uf(A.ufs, 'PR'))],
+        ['SP', cel(uf(D.ufs, 'SP')), cel(uf(A.ufs, 'SP'))],
+    ];
+    document.querySelector('#dropTabelaComp tbody').innerHTML = linhas.map(([ind, a, b]) =>
+        `<tr><td class="ind">${ind}</td><td class="val">${a}</td><td class="val">${b}</td></tr>`).join('');
+}
+
+// Regiões de SP: resumo + uma tabela de cidades por região (ordem fixa da apresentação)
+const DROP_SP_ORDEM = ['Campinas e entorno', 'São José dos Campos e entorno', 'Sorocaba e entorno'];
+function dropRegioesSP() {
+    const S = DROP_DADOS.spRegioes;
+    if (!S) return;
+    const n2 = v => Number(v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    // Cidades com menos de 50 kg/semana: "< 0,1 t" em vez de um "0,0 t" enganoso
+    const pesoSem = v => v < 0.05 ? '< 0,1' : n2(v);
+    const linha = (nome, r) => `<tr><td><strong>${nome}</strong></td><td class="num">${dropN0(r.clientes)}</td>
+        <td class="num"><strong>${pesoSem(r.pesoSemT)} t</strong></td><td class="num">${n2(r.entSem)}</td><td class="num">${dropN0(r.kgEnt)}</td></tr>`;
+    const regs = DROP_SP_ORDEM.map(k => S.regioes.find(r => r.k === k)).filter(Boolean);
+    const tot = regs.reduce((a, r) => ({ clientes: a.clientes + r.clientes, entregas: a.entregas + r.entregas, pesoT: a.pesoT + r.pesoT }),
+                            { clientes: 0, entregas: 0, pesoT: 0 });
+    document.querySelector('#dropTabelaSpResumo tbody').innerHTML = regs.map(r => linha(r.k, r)).join('') +
+        `<tr class="total"><td>TOTAL · 3 REGIÕES</td><td class="num">${dropN0(tot.clientes)}</td>
+         <td class="num">${n2(tot.pesoT / S.semanas)} t</td><td class="num">${n2(tot.entregas / S.semanas)}</td>
+         <td class="num">${dropN0(tot.pesoT / tot.entregas * 1000)}</td></tr>`;
+    document.getElementById('dropSpNota').textContent =
+        `Médias por semana corrida (${n2(S.semanas)} semanas, 01/08 a 31/10) · Tirolez + Levitare · ` +
+        'cidades a até ~50 km da cidade principal (e Ibiúna, em Sorocaba) · fora roteirização, O Próprio, APK, Framento, dedicados atuais e as redes Assaí e Atacadão.';
+    document.getElementById('dropSpGrid').innerHTML = DROP_SP_ORDEM.map(k => {
+        const cid = S.cidades[k] || [], r = S.regioes.find(x => x.k === k);
+        return `<div class="cm-chart-card">
+            <div class="cm-chart-title"><span class="dot"></span>${k}</div>
+            <table class="cm-table">
+                <thead><tr><th>CIDADE</th><th class="num">CLIENTES</th><th class="num">PESO/SEM.</th><th class="num">ENTR./SEM.</th><th class="num">KG/ENTR.</th></tr></thead>
+                <tbody>${cid.map(c => linha(c.k, c)).join('')}
+                ${r ? `<tr class="total"><td>TOTAL</td><td class="num">${dropN0(r.clientes)}</td><td class="num">${n2(r.pesoSemT)} t</td>
+                    <td class="num">${n2(r.entSem)}</td><td class="num">${dropN0(r.kgEnt)}</td></tr>` : ''}</tbody>
+            </table>
+        </div>`;
+    }).join('');
+}
+
+function initDropSlide() {
+    if (!document.getElementById('slide-drop')) return;
+    dropKpis();
+    dropMontarGradeAno();
+    dropGraficosAno();
+    dropComparacaoAno();
+    dropRegioesSP();
+    dropTabelasDetalhe();
+    dropTabelaDed();
+    document.getElementById('dropLimpar').addEventListener('click', () => { dropUfSel = null; dropTabelaDed(); });
+    dropMapa();
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initDropSlide);
+else initDropSlide();
+
+/* ============================================================
    SISTEMA DE SLIDES — capa → tópicos → indicadores
    ============================================================ */
-const SLIDE_ORDER = ['cover', 'topics', 'roteiro', 'vespertina', 'reentregas', 'frescal'];
+const SLIDE_ORDER = ['cover', 'topics', 'drop', 'roteiro', 'reentregas', 'vespertina'];
 let currentSlideIdx = 0;
 
 const TRUCK_SVG = `
@@ -1850,9 +2310,8 @@ const TRUCK_SVG = `
 
 // Rótulos curtos de cada slide para a barra de progresso
 const SLIDE_LABELS = {
-    cover: 'Capa', topics: 'Índice', roteiro: 'Roteiro',
-    vespertina: 'Vespertina', reentregas: 'Reentregas',
-    frescal: 'Frescal',
+    cover: 'Capa', topics: 'Índice', drop: 'Drop Brasil', roteiro: 'Roteiro',
+    reentregas: 'Reentregas', vespertina: 'Vespertina',
 };
 
 function initSlideSystem() {
@@ -1975,6 +2434,7 @@ function transitionToSlide(targetIdx) {
             const sec = document.getElementById('slide-' + toSlide);
             animateKPISlide(sec);
             if (sec) { sec.scrollTop = 0; setTimeout(() => atualizarAvisoRolagem(sec), 400); }
+            if (toSlide === 'drop') setTimeout(dropGraficosAno, 200);
             // Re-renderiza reentregas ao tornar o slide visível (canvas oculto = dimensões erradas)
             if (toSlide === 'reentregas' && window.DASH) {
                 setTimeout(() => {
@@ -2935,7 +3395,6 @@ function populateKPIs(mesKey) {
 
     const roteiro = isAll ? aggregateEscala(R.por_mes)       : findByMes(R.por_mes,         mesKey);
     const vesp    = isAll ? aggregateEscala(D.vesp_por_mes)  : findByMes(D.vesp_por_mes,    mesKey);
-    const fresc   = isAll ? aggregateEscala(D.fresc_por_mes) : findByMes(D.fresc_por_mes,   mesKey);
 
     // Helpers
     const upd = (kpi, value, isGood) => {
@@ -3089,26 +3548,6 @@ function populateKPIs(mesKey) {
     renderCMTableRoteiroDiaSemana(
         filterByMes(R.por_dia,         mesKey, 'DIA'),
         filterByMes(R.por_veiculo_dia, mesKey, 'DIA'));
-
-    // === FRESCAL ===
-    const frescKpis = D.fresc_kpis || {};
-    if (fresc) {
-        upd('fresc_veiculos', fresc.veiculos);
-        upd('fresc_entregas', fresc.entregas);
-        upd('fresc_peso',     fresc.peso / 1000);
-        upd('fresc_ocupacao', fresc.ocupacao);
-        upd('fresc_real_kg',  fresc.real_kg);
-    } else {
-        upd('fresc_veiculos', frescKpis.qtd_veiculos);
-        upd('fresc_entregas', frescKpis.qtd_entregas);
-        upd('fresc_peso',     (frescKpis.peso_total || 0) / 1000);
-        upd('fresc_ocupacao', frescKpis.ocupacao_total);
-        upd('fresc_real_kg',  frescKpis.real_kg_total);
-    }
-    // Gráfico + tabela Frescal
-    renderCMLineChart('cmChartFrescRealKg', filterByMes(D.fresc_por_dia, mesKey, 'DIA'));
-    const frescVeicMes = isAll ? [] : (D.fresc_por_veiculo_mes || []).filter(r => r.MES_KEY === mesKey);
-    renderCMTableDistribuicao('cmTableFrescVeiculo', frescVeicMes.length ? frescVeicMes : (D.fresc_por_veiculo || []));
 
     // Re-anima o slide de indicadores atualmente ativo (caso dados cheguem depois)
     const activeSlide = document.querySelector('.slide.slide-indicators.active');
